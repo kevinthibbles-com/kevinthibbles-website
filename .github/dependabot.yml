@@ -1,0 +1,8 @@
+# Weekly check for updates to the GitHub Actions this repository uses.
+# The site itself has no package dependencies (no npm, no pip), so Actions are the only thing to watch.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
