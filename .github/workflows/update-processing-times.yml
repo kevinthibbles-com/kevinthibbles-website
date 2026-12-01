@@ -6,19 +6,26 @@ on:
     - cron: "17 13 * * 4"
   workflow_dispatch: {}
 
+# Only this job's own token, only allowed to change files in this repository.
 permissions:
   contents: write
+
+# Never run two updates at once.
+concurrency:
+  group: update-processing-times
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # Pinned to an exact commit (v4.4.0) so a changed tag can't swap in different code.
+      # Dependabot (.github/dependabot.yml) proposes updates to this pin.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
+      # The script uses only Python's standard library, and ubuntu-latest ships Python 3,
+      # so no extra setup action is needed.
       - name: Fetch latest processing times from canada.ca
         run: python3 scripts/update_ircc_times.py
 

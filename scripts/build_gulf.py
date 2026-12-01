@@ -72,12 +72,12 @@ LIVE_JS = r'''<script>
 def pt(visa, cc):
     t = times["by_country"].get(visa, {}).get(cc)
     shown = "not published" if (not t or re.search(r"no processing time|not enough data", t, re.I)) else t
-    return f'<span class="pt" data-pt="{visa}:{cc}">{shown}</span>'
+    return f'<span class="pt" data-pt="{visa}:{cc}">{html.escape(shown)}</span>'
 
 
 def fill(s):
     s = re.sub(r"\{\{pt (\w+) (\w\w)\}\}", lambda m: pt(m.group(1), m.group(2)), s)
-    return s.replace("{{updated}}", f'<span data-pt-date>{UPDATED}</span>')
+    return s.replace("{{updated}}", f'<span data-pt-date>{html.escape(UPDATED)}</span>')
 
 
 def times_table(codes, visas=(("trv", "Visitor visa"), ("super", "Super Visa"), ("study", "Study permit"), ("work", "Work permit"))):

@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<!-- security-headers -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-10Mr8uj048tF7pGCm5C1vYpdtM/wfQpXfGYmb4jZlaM=' 'sha256-SaE2RrTCf5XLOcathYfBIdUEd1rWvKq0JmOUpUm75uA=' 'sha256-iWELKcxxZXRkTiVTeZZw5wd99p7VR0UTWZzPEsItKDQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- /security-headers -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -899,13 +903,13 @@ img, svg, video { max-width: 100%; }
 
 <!-- ── MOBILE MENU ── -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#about" onclick="closeMobile()">About</a>
-  <a href="#services" onclick="closeMobile()">Services</a>
-  <a href="#process" onclick="closeMobile()">Process</a>
-  <a href="/tracker/" onclick="closeMobile()">Visa wait times</a>
-  <a href="/insights/" onclick="closeMobile()">Insights</a>
-  <a href="#contact" onclick="closeMobile()">Contact</a>
-  <a href="#contact" class="mm-cta" onclick="closeMobile()">Book free call</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="/tracker/">Visa wait times</a>
+  <a href="/insights/">Insights</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="mm-cta">Book free call</a>
   <button class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark theme">
     <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
@@ -1145,30 +1149,31 @@ img, svg, video { max-width: 100%; }
             <div class="hp-field" aria-hidden="true">
               <label for="hp_website">Website</label>
               <input type="text" id="hp_website" name="website" tabindex="-1" autocomplete="off">
+              <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="field">
               <label for="f_name">Full name <span class="req">*</span></label>
-              <input type="text" id="f_name" name="name" autocomplete="name" required>
+              <input type="text" id="f_name" name="name" autocomplete="name" maxlength="100" required>
               <div class="field-error" data-error-for="f_name"></div>
             </div>
 
             <div class="field-row">
               <div class="field">
                 <label for="f_email">Email <span class="req">*</span></label>
-                <input type="email" id="f_email" name="email" autocomplete="email" required>
+                <input type="email" id="f_email" name="email" autocomplete="email" maxlength="254" required>
                 <div class="field-error" data-error-for="f_email"></div>
               </div>
               <div class="field">
                 <label for="f_country">Country you are applying from <span class="req">*</span></label>
-                <input type="text" id="f_country" name="country" autocomplete="country-name" required>
+                <input type="text" id="f_country" name="country" autocomplete="country-name" maxlength="80" required>
                 <div class="field-error" data-error-for="f_country"></div>
               </div>
             </div>
 
             <div class="field">
               <label for="f_phone">WhatsApp or phone <span class="opt">optional</span></label>
-              <input type="tel" id="f_phone" name="phone" autocomplete="tel" placeholder="+1 647 000 0000">
+              <input type="tel" id="f_phone" name="phone" autocomplete="tel" maxlength="30" placeholder="+1 647 000 0000">
             </div>
 
             <div class="field">
@@ -1208,7 +1213,7 @@ img, svg, video { max-width: 100%; }
 
             <div class="field human-check">
               <label for="f_human">Quick human check: what is <strong id="sumA">3</strong> + <strong id="sumB">4</strong>? <span class="req">*</span></label>
-              <input type="text" id="f_human" name="human_check" inputmode="numeric" autocomplete="off" required>
+              <input type="text" id="f_human" name="human_check" inputmode="numeric" autocomplete="off" maxlength="3" required>
               <div class="field-error" data-error-for="f_human"></div>
             </div>
 
@@ -1428,8 +1433,6 @@ document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
   // │                                                                │
   // │  Nothing else to change.                                       │
   // └───────────────────────────────────────────────────────────────┘
-  const MODE       = "web3forms";
-  const PHP_URL    = "send.php";
   const ACCESS_KEY = "3bd1aeef-4d7d-4ed8-8434-e9f78f066057";
 
   const form = document.getElementById('enquiryForm');
@@ -1499,7 +1502,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
     statusBox.className = 'form-status';
 
     // Spam layer 1 — honeypot
-    if (form.querySelector('[name="website"]').value !== '') return;
+    if (form.querySelector('[name="website"]').value !== '' || form.querySelector('[name="botcheck"]').checked) return;
 
     // Spam layer 2 — time trap
     if (Date.now() - loadedAt < 4000) {
@@ -1522,7 +1525,7 @@ document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
       return;
     }
 
-    if (MODE === 'web3forms' && ACCESS_KEY.indexOf('YOUR-') === 0) {
+    if (ACCESS_KEY.indexOf('YOUR-') === 0) {
       showStatus('error', 'This form is not connected yet. Please email kthibbles@kevinthibbles.com or use WhatsApp.');
       return;
     }
@@ -1533,18 +1536,17 @@ document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
     const data = Object.fromEntries(new FormData(form).entries());
     delete data.human_check;
 
-    const endpoint = MODE === 'php' ? PHP_URL : 'https://api.web3forms.com/submit';
-    const payload  = MODE === 'php'
-      ? data
-      : (delete data.website, {
-          access_key: ACCESS_KEY,
-          subject: 'New enquiry — ' + (data.service || 'Website'),
-          from_name: 'kevinthibbles.com',
-          ...data
-        });
+    // Your fields first, then the settings, so a field can never replace the key or subject.
+    delete data.website;
+    const payload = {
+      ...data,
+      access_key: ACCESS_KEY,
+      subject: 'New enquiry — ' + (data.service || 'Website'),
+      from_name: 'kevinthibbles.com'
+    };
 
     try {
-      const res = await fetch(endpoint, {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(payload)
