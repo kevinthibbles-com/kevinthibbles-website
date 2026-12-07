@@ -65,7 +65,7 @@ PAGES = []
 # ─────────────────────────────── HUB ───────────────────────────────
 PAGES.append(dict(
     slug="index", crumb="Gulf residents", date=DATE, read=6,
-    title="Canadian Visas for Gulf Residents | Kevin Thibbles, RCIC",
+    title="Canada Visas for UAE, Saudi & Gulf Residents | RCIC Guide",
     headline="Canadian visas for Gulf residents",
     desc="Visitor visas, Super Visas, business trips and refusals for residents of the UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, from an RCIC who lived in Dubai.",
     keywords="Canada visa UAE residents, Canada visa from Dubai, Canada visitor visa Gulf, Canada visa Saudi Arabia residents, Canada visa Qatar residents, Canada visa Kuwait residents, Canada visa Oman residents, Canada visa Bahrain residents, RCIC Dubai",
@@ -102,9 +102,9 @@ PAGES.append(dict(
 # ─────────────────────────────── PILLAR ───────────────────────────────
 PAGES.append(dict(
     slug="canada-visitor-visa-uae-residents", group="guide", crumb="Visitor visa for UAE residents", date=DATE, read=11,
-    title="Canada Visitor Visa for UAE Residents (2026 Guide) | RCIC",
+    title="Canada Visit Visa from the UAE (Dubai, Abu Dhabi) | 2026 Guide",
     headline="Canada visitor visa for UAE residents: a guide from an RCIC who lived in Dubai",
-    desc="Applying for a Canadian visitor visa while living in the UAE: visa or eTA, the documents that matter, fees, biometrics and live processing times.",
+    desc="Applying for a Canada visit visa from Dubai or Abu Dhabi? The documents officers check, fees, biometrics at VFS and live IRCC wait times, from an RCIC who lived in Dubai for 11 years.",
     keywords="Canada visitor visa UAE residents, Canada visit visa from Dubai, Canada tourist visa UAE, Canada visa Abu Dhabi, Canada visa Indian in UAE, Canada visa Filipino in UAE, Canada visa Pakistani in UAE, Canada eTA UAE",
     h1="Canada visitor visa for UAE residents",
     lede="I lived in Dubai for 11 years before moving to Canada, so I know how a UAE residence visa, an employer letter and a Dubai bank account look from both sides of the application. This is the guide I wish my friends there had.",
@@ -184,9 +184,9 @@ PAGES.append(dict(
 # ─────────────────────────────── REFUSED ───────────────────────────────
 PAGES.append(dict(
     slug="canada-visa-refused-uae-resident", group="guide", crumb="Refused while living in the UAE", date=DATE, read=8,
-    title="Canada Visa Refused While Living in the UAE? What To Do",
+    title="Canada Visa Refused in the UAE? Next Steps from an RCIC",
     headline="Canada visa refused while living in the UAE: what to do next",
-    desc="Refused a Canadian visitor visa while living in Dubai or Abu Dhabi? How to read the letter, when to order GCMS notes, and how to reapply stronger.",
+    desc="Canada visa refused while living in Dubai or Abu Dhabi? What the refusal letter really means, why to order GCMS notes first, and how to reapply with a stronger file.",
     keywords="Canada visa refused UAE, Canada visa rejected Dubai, Canada visitor visa refusal UAE resident, 179(b) refusal UAE, reapply Canada visa from Dubai",
     h1="Refused while living in the UAE",
     lede="A refusal is not a ban, and it is not the end. But reapplying with the same documents usually gets the same answer. Here is how I approach a refusal for clients living in the UAE.",
@@ -246,9 +246,9 @@ PAGES.append(dict(
 # ─────────────────────────────── RESIDENCE ───────────────────────────────
 PAGES.append(dict(
     slug="uae-residence-visa-canada-visa", group="guide", crumb="UAE residence visa and your application", date=DATE, read=7,
-    title="How Your UAE Residence Visa Affects a Canada Visa Decision",
+    title="UAE Residence Visa & Your Canada Visa: What Officers Check",
     headline="How your UAE residence visa affects the Canadian visa officer's decision",
-    desc="How a Canadian visa officer weighs your UAE residence visa, employer, family and home-country ties, and how to show both sides of your life clearly.",
+    desc="Residence visa expiring, new job or golden visa? How a Canadian visa officer weighs your UAE status, employer and family ties, and how to show them clearly.",
     keywords="UAE residence visa Canada visa, Canada visa ties UAE resident, Emirates ID Canada visa application, golden visa Canada visitor visa, expat ties Canada visa officer",
     h1="How your UAE residence visa affects the officer's decision",
     lede="Your residence visa is one of the most important documents in your application, and one of the most misunderstood. Here is how I think about it, from 11 years of living on one.",
@@ -367,7 +367,7 @@ PAGES.append(dict(
 # ─────────────────────────────── BUSINESS ───────────────────────────────
 PAGES.append(dict(
     slug="canada-business-visitor-dubai", group="guide", crumb="Visiting Canada on business from Dubai", date=DATE, read=7,
-    title="Visiting Canada on Business from Dubai: Business Visitor Guide",
+    title="Canada Business Visa from Dubai: Business Visitor Guide 2026",
     headline="Visiting Canada on business from Dubai and the UAE",
     desc="Travelling from the UAE to Canada for meetings, a conference or a trade fair? What business visitors can do, documents to carry, and when you need a work permit.",
     keywords="Canada business visa Dubai, Canada business visitor UAE, Canada conference visa UAE, Canada trade show visa, business visitor Canada documents, Canada business trip from Dubai",
@@ -513,9 +513,9 @@ for c in COUNTRIES:
     code, name = c["code"], c["name"]
     PAGES.append(dict(
         slug=f"canada-visitor-visa-{c['slug']}-residents", group="country", crumb=f"Living in {name}", date=DATE, read=6,
-        title=f"Canada Visitor Visa for {name} Residents (2026) | RCIC",
+        title=f"Canada Visit Visa from {name} (2026 Guide by an RCIC)",
         headline=f"Canada visitor visa for people living in {name}",
-        desc=f"Applying for a Canadian visitor visa while living in {name}? Visa or eTA, the documents that matter, and IRCC's current processing times.",
+        desc=f"Living in {name} and applying for a Canada visit visa? Who needs a visa or eTA, the documents officers check, fees, biometrics and current IRCC wait times, from a licensed RCIC.",
         keywords=f"Canada visitor visa {name} residents, Canada visa from {name}, Canada visit visa {name} expats, Canada visa {c['cities'].split(',')[0].split(' or ')[0]}, Canada eTA {name}, Canada super visa {name}",
         h1=f"Canada visitor visa for people living in {name}",
         lede=f"Most of what I've written for UAE residents applies across the Gulf. This page covers what's different if you live in {name}: your residence documents, who needs a visa, and how long IRCC is taking right now.",

@@ -159,7 +159,7 @@ NEW_CSS = page_css + r'''
 
 # ---------- article ----------
 ART_URL = SITE + "/business-work-permits.html"
-ART_TITLE = "ICT & Treaty Investor Work Permits Canada | Kevin Thibbles"
+ART_TITLE = "ICT Work Permit & Treaty Investor Canada | RCIC Guide"
 ART_DESC = "How intra-company transfer (ICT) and treaty investor work permits work in Canada: eligibility, CUSMA rules, timelines and common pitfalls, from an RCIC."
 ART_KW = ("intra-company transfer work permit Canada, ICT work permit Canada, treaty investor work permit Canada, "
           "CUSMA investor work permit, LMIA-exempt work permit, International Mobility Program, specialized knowledge work permit, "
