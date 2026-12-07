@@ -1,0 +1,6 @@
+# GitHub Pages settings.
+# The build and maintenance scripts live in the repository but are not part of the website,
+# so they are not published at kevinthibbles.com/scripts/.
+exclude:
+  - scripts
+  - .gitignore

@@ -331,10 +331,10 @@ article_body = f'''
         <fieldset>
           <legend>About you</legend>
           <div class="g2">
-            <div class="q"><label for="b-name">Full name</label><input type="text" id="b-name" name="name" autocomplete="name" required></div>
-            <div class="q"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email" required></div>
-            <div class="q"><label for="b-phone">WhatsApp or phone (optional)</label><input type="tel" id="b-phone" name="phone" autocomplete="tel"></div>
-            <div class="q"><label for="b-res">Country where you live now</label><input type="text" id="b-res" name="country_of_residence" autocomplete="country-name" required></div>
+            <div class="q"><label for="b-name">Full name</label><input type="text" id="b-name" name="name" autocomplete="name" maxlength="100" required></div>
+            <div class="q"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email" maxlength="254" required></div>
+            <div class="q"><label for="b-phone">WhatsApp or phone (optional)</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" maxlength="30"></div>
+            <div class="q"><label for="b-res">Country where you live now</label><input type="text" id="b-res" name="country_of_residence" autocomplete="country-name" maxlength="80" required></div>
           </div>
           <div class="q">
             <label for="b-cit">Your citizenship</label>
@@ -348,7 +348,7 @@ article_body = f'''
             </select>
             <p class="hint">Treaty investor permits depend on citizenship, not where you live. Permanent residence elsewhere doesn't count.</p>
           </div>
-          <div class="q" id="b-othercit-wrap" hidden><label for="b-othercit">Which country?</label><input type="text" id="b-othercit" name="citizenship_other"></div>
+          <div class="q" id="b-othercit-wrap" hidden><label for="b-othercit">Which country?</label><input type="text" id="b-othercit" name="citizenship_other" maxlength="80"></div>
           <p class="note" id="n-cit" hidden><b>Good to know:</b> investor categories exist only under certain trade agreements, so the treaty investor route may not be open to you. Intra-company transfers are available to any citizenship, and I'll look at other options too.</p>
         </fieldset>
 
@@ -394,7 +394,7 @@ article_body = f'''
               <select id="b-stage" name="inv_stage"><option value="">Please choose…</option><option>Already invested</option><option>Funds committed under a signed agreement</option><option>Still planning</option></select></div>
             <div class="q"><label for="b-type">New or existing business?</label>
               <select id="b-type" name="inv_business_type"><option value="">Please choose…</option><option>Starting a new business</option><option>Buying an existing business</option><option>Expanding a business I already own in Canada</option></select></div>
-            <div class="q"><label for="b-ind">Industry</label><input type="text" id="b-ind" name="inv_industry" placeholder="e.g. restaurant, manufacturing, software"></div>
+            <div class="q"><label for="b-ind">Industry</label><input type="text" id="b-ind" name="inv_industry" maxlength="100" placeholder="e.g. restaurant, manufacturing, software"></div>
             <div class="q"><label for="b-total">Approximate total cost of the business (CAD)</label>
               <select id="b-total" name="inv_total_cost"><option value="">Please choose…</option><option>Under $250,000</option><option>$250,000 to $500,000</option><option>$500,000 to $1 million</option><option>$1 million to $5 million</option><option>Over $5 million</option></select></div>
             <div class="q"><label for="b-contrib">Your own contribution (CAD)</label>
@@ -431,7 +431,7 @@ article_body = f'''
         <fieldset>
           <legend>Before you send</legend>
           <div class="q"><label for="b-human">Quick human check: what is <strong id="b-sa">3</strong> + <strong id="b-sb">4</strong>?</label>
-            <input type="text" id="b-human" class="human" inputmode="numeric" autocomplete="off" required></div>
+            <input type="text" id="b-human" class="human" inputmode="numeric" autocomplete="off" maxlength="3" required></div>
           <div class="consent-box">
             <label class="c"><input type="checkbox" id="b-c1" name="consent" value="Yes" required>I consent to Kevin Thibbles Immigration Services Inc. contacting me about my enquiry and storing this information for that purpose.</label>
             <label class="c"><input type="checkbox" id="b-c2" name="acknowledged_no_guarantee" value="Yes" required>I understand this form is not an assessment or legal advice, does not create a client relationship, and that no outcome can be guaranteed.</label>
@@ -511,7 +511,7 @@ FORM_JS = r'''<script>
 
     var data = {};
     form.querySelectorAll("input,select,textarea").forEach(function(el){
-      if(!el.name || el.name === "botcheck") return;
+      if(!el.name) return;
       var fs = el.closest("fieldset"); if(fs && fs.hidden) return;
       if((el.type === "radio" || el.type === "checkbox") && !el.checked) return;
       if(el.value) data[el.name] = el.value;
