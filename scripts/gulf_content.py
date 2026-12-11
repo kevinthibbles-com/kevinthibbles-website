@@ -29,6 +29,8 @@ S_LAWSOC = ("IRCC: Authorized representatives and law societies", "https://www.c
 S_CICC = ("CICC public register of licensed consultants", "https://register.college-ic.ca/")
 S_CICC_FIND = ("CICC: Find an immigration consultant", "https://college-ic.ca/protecting-the-public/find-an-immigration-consultant")
 S_KT = ("Khaleej Times: The rise of immigration scams in the UAE (2024)", "https://www.khaleejtimes.com/long-reads/rise-of-immigration-scams-in-uae-how-expat-dreams-turned-to-nightmares?amp=1")
+S_FEES = ("IRCC: Fee list", "https://ircc.canada.ca/english/information/fees/fees.asp")
+S_VFS_SA = ("VFS Global: Canada visa application centres in Saudi Arabia", "https://visa.vfsglobal.com/sau/en/can")
 S_TRACKER = ("My Canada visa wait-times tracker", "https://kevinthibbles.com/tracker/")
 
 R_HUB = ("/gulf/", "All guides for Gulf residents")
@@ -485,12 +487,74 @@ PAGES.append(dict(
     cta_text="If someone has offered you a deal that sounds too good, send me the details. I'll tell you honestly whether it makes sense.",
 ))
 
+
+# ─────────────────────────────── SAUDI ARABIA: EXTRA DEPTH ───────────────────────────────
+SA_DEEP = r"""
+    <h2>Your Iqama, exit and re-entry visa, and employer</h2>
+    <p>For most expats in Saudi Arabia, three documents tell the officer whether your life there is stable: your <strong>Iqama</strong>, your <strong>employer letter</strong>, and proof that you can leave and come back.</p>
+    <ul class="checklist">
+      <li><strong>Iqama valid well past your trip.</strong> If it expires during or soon after your visit, renew it first, or include proof that renewal is under way.</li>
+      <li><strong>The profession on your Iqama should match your employer letter.</strong> If your Iqama says one job title and your letter says another, explain why. Unexplained differences make officers doubt the rest of the file.</li>
+      <li><strong>Exit and re-entry.</strong> Most expat residents need an exit and re-entry visa from their employer to travel and return. Showing that it's arranged, or that your employer will issue it, supports your plan to come back.</li>
+      <li><strong>Employment records.</strong> A GOSI certificate or similar record can back up your employer letter and show how long you've worked in the Kingdom.</li>
+      <li><strong>Family on your Iqama.</strong> If your spouse or children live with you as dependants, include their Iqamas. A family that stays behind in Saudi Arabia is a strong reason to return.</li>
+    </ul>
+
+    <h2>Where to give biometrics in Saudi Arabia</h2>
+    <p>Canada has three visa application centres in Saudi Arabia, run by VFS Global: <strong>Riyadh, Jeddah and Al Khobar</strong>. You need to book an appointment before you go. Biometrics are usually valid for 10 years, so if you gave them recently for another Canadian application, you may not need to give them again.</p>
+    <p>Centre hours and services can change at short notice, so check the VFS Global Canada page for Saudi Arabia before you book.</p>
+
+    <h2>What it costs</h2>
+    <div class="who">
+      <table>
+        <thead><tr><th>Fee</th><th>Amount (CAD)</th></tr></thead>
+        <tbody>
+          <tr><td>Visitor visa</td><td>$100 per person, or $500 for a family of 5 or more applying together</td></tr>
+          <tr><td>Biometrics</td><td>$85 per person, or $170 for a family of 2 or more applying together</td></tr>
+          <tr><td>VFS service charges</td><td>Extra, only for optional services such as courier or a premium lounge</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="live-note">Government fees from IRCC's fee list, checked December 7, 2026.</p>
+
+    <h2>Why applications from Saudi Arabia get refused</h2>
+    <p>In my experience the same few problems come up again and again:</p>
+    <ul>
+      <li>An <strong>Iqama close to expiry</strong>, with no proof of renewal.</li>
+      <li>An <strong>employer letter that doesn't mention approved leave</strong> or a return date.</li>
+      <li><strong>Salary that doesn't match</strong> between the letter, the bank statements and the forms.</li>
+      <li>A <strong>short time in the Kingdom</strong> with few ties at home either.</li>
+      <li>A <strong>vague trip purpose</strong>, or a stay much longer than the reason needs.</li>
+    </ul>
+    <p>If you've already been refused, start with my guide on <a href="/gulf/canada-visa-refused-uae-resident.html" style="color:var(--maple)">what to do after a refusal</a> (it was written for the UAE, but the steps are the same) and order your <a href="/gcms-notes.html" style="color:var(--maple)">GCMS notes</a> before you reapply.</p>
+
+    <h2>Bringing parents from Saudi Arabia</h2>
+    <p>If you're a Canadian citizen or permanent resident and your parents live in Saudi Arabia, the <a href="/gulf/super-visa-parents-gulf.html" style="color:var(--maple)">Super Visa</a> lets them stay much longer per visit than a regular visitor visa. It has its own requirements, including your income and their medical insurance.</p>
+"""
+
+SA_FAQ_EXTRA = [
+    ("Where can I give biometrics for a Canadian visa in Saudi Arabia?",
+     "At the Canada visa application centres run by VFS Global in Riyadh, Jeddah and Al Khobar. You need an appointment. Biometrics are usually valid for 10 years."),
+    ("How much does a Canada visit visa cost from Saudi Arabia?",
+     "The government fee is CAD $100 per person, or $500 for a family of 5 or more, plus CAD $85 for biometrics ($170 for a family of 2 or more). VFS charges extra only for optional services."),
+    ("My Iqama expires soon. Should I still apply?",
+     "It's usually better to renew first, or include proof that renewal is under way. An Iqama that expires during or right after your trip makes it harder for the officer to see that you'll return to Saudi Arabia."),
+    ("Do I need an exit and re-entry visa before I apply?",
+     "You need it to travel, and showing it's arranged, or that your employer will issue it, supports your plan to return. It isn't an IRCC form, so ask your employer about timing."),
+]
+
 # ─────────────────────────────── COUNTRY PAGES ───────────────────────────────
 COUNTRIES = [
     dict(code="SA", name="Saudi Arabia", slug="saudi-arabia", demonym="Saudi", resid="Iqama (residence permit)",
          citizens="Saudi citizens need a <strong>visitor visa</strong> to travel to Canada.",
          extra="Saudi Arabia has one of the larger expat communities in the Gulf, and many residents travel to Canada for family visits and study. Your Iqama is the key document showing your status and employer, so make sure it's valid well beyond your trip.",
-         cities="Riyadh, Jeddah or the Eastern Province"),
+         cities="Riyadh, Jeddah or the Eastern Province",
+         modified="2026-12-07",
+         alternates=[("en", "https://kevinthibbles.com/gulf/canada-visitor-visa-saudi-arabia-residents.html"),
+                     ("ar", "https://kevinthibbles.com/gulf/ar/canada-visit-visa-saudi-arabia.html"),
+                     ("x-default", "https://kevinthibbles.com/gulf/canada-visitor-visa-saudi-arabia-residents.html")],
+         lang_link='<p class="lang-switch"><a href="/gulf/ar/canada-visit-visa-saudi-arabia.html" lang="ar" hreflang="ar">اقرأ هذا الدليل بالعربية &larr;</a></p>',
+         deep=SA_DEEP, faq_extra=SA_FAQ_EXTRA),
     dict(code="QA", name="Qatar", slug="qatar", demonym="Qatari", resid="Qatar ID (QID) and residence permit",
          citizens="Qatari citizens need an <strong>eTA</strong> to fly to Canada, not a visitor visa.",
          extra="Qatar's expat population includes many professionals in energy, aviation, health care and construction. If your residence permit is sponsored by your employer, an employer letter confirming your role and approved leave is especially important.",
@@ -540,7 +604,7 @@ for c in COUNTRIES:
       <li>Evidence of ties in your home country, and copies of previous visas and travel.</li>
       <li>A clear trip plan, and an invitation letter if you're staying with family or friends.</li>
     </ul>
-
+''' + c.get("deep", "") + f'''
     <h2>Fees and biometrics</h2>
     <p>You apply online. The visitor visa fee starts at CAD $100 and most applicants pay CAD $85 for biometrics, given at a Canada Visa Application Centre. Use IRCC's visa application centre finder for current locations serving {c["cities"]}.</p>
 
@@ -564,8 +628,102 @@ for c in COUNTRIES:
              f"Yes. Many people apply from {name} on a residence permit. Include your {c['resid']}, employer letter and evidence of ties to your home country."),
             (f"How long does a Canadian visitor visa take from {name}?",
              f"IRCC publishes a processing time for applications from {name} that changes regularly. This page shows the latest figure automatically, and biometrics time is extra."),
-        ],
-        related=[R_UAE, R_REF, R_SUP, R_HUB],
-        sources=[S_ENTRY, S_ELIG, S_TRV, S_VAC, S_ETA13, S_TRACKER],
+        ] + c.get("faq_extra", []),
+        related=[R_UAE, R_REF, R_SUP, R_HUB] + ([R_GCMS, R_TRACK] if c.get("deep") else []),
+        sources=[S_ENTRY, S_ELIG, S_TRV, S_VAC, S_ETA13, S_TRACKER] + ([S_FEES, S_VFS_SA] if c.get("deep") else []),
+        modified=c.get("modified"), alternates=c.get("alternates"), lang_link=c.get("lang_link", ""),
     ))
 
+
+# ─────────────────────────────── ARABIC: SAUDI ARABIA ───────────────────────────────
+# Arabic version of the Saudi Arabia page. Linked to the English page with hreflang.
+PAGES.append(dict(
+    slug="ar/canada-visit-visa-saudi-arabia", lang="ar", dir="rtl", crumb="تأشيرة زيارة كندا من السعودية",
+    date="2026-12-07", modified="2026-12-07", read=6,
+    title="تأشيرة زيارة كندا من السعودية 2026: المستندات والرسوم والمدة",
+    headline="تأشيرة زيارة كندا للمقيمين في المملكة العربية السعودية",
+    desc="دليل تأشيرة زيارة كندا للمقيمين في السعودية: المستندات المطلوبة، الإقامة وتأشيرة الخروج والعودة، الرسوم، البصمات في الرياض وجدة والخبر، ومدة المعالجة الحالية. من مستشار هجرة كندي مرخّص.",
+    keywords="تأشيرة كندا من السعودية, تأشيرة زيارة كندا, فيزا كندا سياحية, تأشيرة كندا للمقيمين في السعودية, رسوم تأشيرة كندا, بصمات كندا الرياض, VFS كندا جدة, مستشار هجرة كندي",
+    h1="تأشيرة زيارة كندا للمقيمين في السعودية",
+    lede="عشتُ في دبي 11 عامًا قبل انتقالي إلى كندا، وأعرف كيف يرى موظف التأشيرات الكندي ملفات المقيمين في الخليج. هذا الدليل يشرح باختصار ما يهمّ فعلًا إذا كنت تعيش في المملكة العربية السعودية.",
+    og_override="og/gulf/canada-visitor-visa-saudi-arabia-residents.png",
+    alternates=[("en", "https://kevinthibbles.com/gulf/canada-visitor-visa-saudi-arabia-residents.html"),
+                ("ar", "https://kevinthibbles.com/gulf/ar/canada-visit-visa-saudi-arabia.html"),
+                ("x-default", "https://kevinthibbles.com/gulf/canada-visitor-visa-saudi-arabia-residents.html")],
+    lang_link='<p class="lang-switch"><a href="/gulf/canada-visitor-visa-saudi-arabia-residents.html" lang="en" hreflang="en">Read this guide in English &rarr;</a></p>',
+    tags=[],
+    body=r'''    <h2>هل أحتاج إلى تأشيرة أم إلى تصريح سفر إلكتروني (eTA)؟</h2>
+    <p>المواطنون السعوديون يحتاجون إلى <strong>تأشيرة زيارة</strong> للسفر إلى كندا. أما المقيمون من الجنسيات الأخرى فالأمر يعتمد على <strong>جواز السفر</strong> وليس على الإقامة. تحقّق من متطلبات جنسيتك على أداة الحكومة الكندية قبل التقديم.</p>
+
+    <h2>الإقامة وتأشيرة الخروج والعودة وجهة العمل</h2>
+    <p>يريد الموظف أن يقتنع بأنك ستغادر كندا في نهاية زيارتك. بالنسبة للمقيم في السعودية، تُظهر ثلاثة أمور أن حياتك هناك مستقرة:</p>
+    <ul class="checklist">
+      <li><strong>إقامة سارية لمدة كافية بعد رحلتك.</strong> إذا كانت ستنتهي أثناء الرحلة أو بعدها بقليل، جدّدها أولًا أو أرفق ما يثبت أن التجديد جارٍ.</li>
+      <li><strong>تطابق المهنة</strong> في الإقامة مع ما في خطاب جهة العمل. إذا اختلفتا، اشرح السبب بوضوح.</li>
+      <li><strong>تأشيرة الخروج والعودة.</strong> معظم المقيمين يحتاجونها للسفر والعودة. إثبات ترتيبها أو موافقة جهة العمل عليها يدعم خطتك للعودة.</li>
+      <li><strong>سجل العمل.</strong> شهادة التأمينات الاجتماعية (GOSI) أو ما يماثلها تدعم خطاب العمل وتُظهر مدة عملك في المملكة.</li>
+      <li><strong>العائلة المقيمة معك.</strong> إذا كانت زوجتك أو أبناؤك على إقامتك وسيبقون في السعودية، فهذا سبب قوي للعودة.</li>
+    </ul>
+
+    <h2>المستندات المهمة</h2>
+    <ul class="checklist">
+      <li>جواز السفر والإقامة.</li>
+      <li><strong>خطاب من جهة العمل</strong> يذكر المسمى الوظيفي والراتب وتاريخ بدء العمل والإجازة المعتمدة واستمرار الوظيفة بعد عودتك.</li>
+      <li><strong>كشوف حساب بنكي</strong> سعودي تُظهر إيداع الراتب بانتظام والمدخرات.</li>
+      <li>عقد السكن، وبيانات العائلة إن كانت تعيش معك.</li>
+      <li>ما يثبت روابطك ببلدك الأصلي، ونسخ من التأشيرات والرحلات السابقة.</li>
+      <li>خطة رحلة واضحة، وخطاب دعوة إذا كنت ستقيم عند أقارب أو أصدقاء.</li>
+    </ul>
+    <p>يجب أن تتطابق التواريخ والراتب والمسمى الوظيفي في كل المستندات والنماذج. أي تناقض غير مُفسَّر يُضعف ثقة الموظف في الملف كله.</p>
+
+    <h2>أين أعطي البصمات في السعودية؟</h2>
+    <p>توجد ثلاثة مراكز لطلبات التأشيرة الكندية في السعودية تديرها شركة VFS Global: <strong>الرياض وجدة والخبر</strong>. يجب حجز موعد مسبق. البصمات صالحة عادةً لمدة 10 سنوات، فإن كنت أعطيتها مؤخرًا لطلب كندي آخر فقد لا تحتاج لإعادتها.</p>
+
+    <h2>الرسوم</h2>
+    <div class="who">
+      <table>
+        <thead><tr><th>الرسوم</th><th>المبلغ (بالدولار الكندي)</th></tr></thead>
+        <tbody>
+          <tr><td>تأشيرة الزيارة</td><td>100 دولار للشخص، أو 500 دولار للعائلة المكوّنة من 5 أشخاص أو أكثر</td></tr>
+          <tr><td>البصمات</td><td>85 دولارًا للشخص، أو 170 دولارًا للعائلة المكوّنة من شخصين أو أكثر</td></tr>
+          <tr><td>رسوم مركز VFS</td><td>إضافية، فقط للخدمات الاختيارية مثل التوصيل</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="live-note">الرسوم الحكومية بحسب قائمة رسوم IRCC، تم التحقق منها في 7 ديسمبر 2026.</p>
+
+    <h2>كم تستغرق المعالجة؟</h2>
+    <p>تقدّر IRCC حاليًا مدة معالجة طلبات تأشيرة الزيارة من السعودية بـ <span dir="ltr">{{pt trv SA}}</span> (تحديث: <span dir="ltr">{{updated}}</span>)، دون احتساب وقت البصمات. يتم تحديث هذا الرقم تلقائيًا كل أسبوع.</p>
+
+    <h2>أسباب الرفض الشائعة</h2>
+    <ul>
+      <li>إقامة قريبة من الانتهاء دون ما يثبت التجديد.</li>
+      <li>خطاب عمل لا يذكر الإجازة المعتمدة أو تاريخ العودة.</li>
+      <li>اختلاف الراتب بين الخطاب وكشوف الحساب والنماذج.</li>
+      <li>مدة قصيرة في المملكة مع روابط ضعيفة بالبلد الأصلي.</li>
+      <li>غرض رحلة غير واضح، أو مدة إقامة أطول بكثير مما يتطلبه الغرض.</li>
+    </ul>
+    <p>إذا رُفض طلبك سابقًا، فلا تُعِد التقديم بالمستندات نفسها. اطلب أولًا <strong>ملاحظات GCMS</strong> لتعرف أسباب الموظف الحقيقية، ثم عالجها.</p>
+
+    <h2>استقدام الوالدين المقيمين في السعودية</h2>
+    <p>إذا كنت مواطنًا كنديًا أو مقيمًا دائمًا في كندا ووالداك يعيشان في السعودية، فإن <strong>التأشيرة الممتازة (Super Visa)</strong> تتيح لهما إقامة أطول بكثير في كل زيارة. لها شروط خاصة، منها دخلك والتأمين الطبي.</p>
+
+    <h2>تحقّق من ترخيص المستشار</h2>
+    <p>أنا مستشار هجرة كندي مرخّص (RCIC) برقم <span dir="ltr">R713044</span>. يمكنك التحقق من أي مستشار على سجل CICC الرسمي قبل أن تدفع أي مبلغ.</p>
+''',
+    faq=[
+        ("هل يحتاج المواطن السعودي إلى تأشيرة لزيارة كندا؟",
+         "نعم، يحتاج المواطنون السعوديون إلى تأشيرة زيارة. أما المقيمون من جنسيات أخرى فيعتمد الأمر على جواز السفر."),
+        ("أين أعطي البصمات لتأشيرة كندا في السعودية؟",
+         "في مراكز طلبات التأشيرة الكندية التي تديرها VFS Global في الرياض وجدة والخبر، بموعد مسبق. البصمات صالحة عادةً لمدة 10 سنوات."),
+        ("كم رسوم تأشيرة زيارة كندا من السعودية؟",
+         "الرسوم الحكومية 100 دولار كندي للشخص (أو 500 دولار لعائلة من 5 أشخاص أو أكثر)، إضافةً إلى 85 دولارًا للبصمات (أو 170 دولارًا لعائلة من شخصين أو أكثر)."),
+        ("إقامتي ستنتهي قريبًا، هل أقدّم الآن؟",
+         "من الأفضل عادةً التجديد أولًا، أو إرفاق ما يثبت أن التجديد جارٍ، لأن الإقامة المنتهية تُصعّب على الموظف الاقتناع بعودتك."),
+    ],
+    related=[("/gulf/canada-visitor-visa-saudi-arabia-residents.html", "Saudi Arabia guide in English"),
+             R_REF, R_SUP, R_GCMS, R_TRACK],
+    sources=[S_ENTRY, S_TRV, S_FEES, S_VAC, S_VFS_SA, S_CICC, S_TRACKER],
+    cta_title="تقدّم من السعودية؟ لنتحدّث.",
+    cta_text="مكالمة مجانية لمدة 15 دقيقة دون أي التزام. سأعطيك رأيًا صريحًا في وضعك قبل أن تدفع أي شيء. أقدّم الاستشارات باللغة الإنجليزية، ويمكنك مراسلتي عبر واتساب.",
+))
